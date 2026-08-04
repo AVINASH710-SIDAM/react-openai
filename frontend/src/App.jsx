@@ -67,9 +67,28 @@ function App() {
     setCurrentChatId(chat.id)
   };
  
+
+  const deleteChat = (id)=>{
+       const updatedChats = chats.filter((chat)=> chat.id !== id)
+       setChats(updatedChats)
+
+       if(id === currentChatId){
+          if(updatedChats.length > 0){
+            setCurrentChatId(updatedChats[0].id)
+          }else{
+            const newChat = {
+              id:Date.now(),
+              title:"New Chat",
+              messages:[]
+            }
+            setChats([newChat])
+            setCurrentChatId(newChat.id)
+          }
+       }
+  }
   return (
     <div className='flex h-screen bg-[#343541] text-white'>
-      <Sidebar chats={chats}  newChat={newChat} currentChatId={currentChatId} setCurrentChatId={setCurrentChatId}/>
+      <Sidebar chats={chats}  newChat={newChat} deleteChat={deleteChat} currentChatId={currentChatId} setCurrentChatId={setCurrentChatId}/>
       {currentChat && (
   <Chat
     chat={currentChat}

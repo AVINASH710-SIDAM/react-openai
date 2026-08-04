@@ -1,6 +1,6 @@
 import React from "react";
-
-const Sidebar = ({chats,newChat,currentChatId,setCurrentChatId}) =>{
+import ContextMenu from "./ContentMenu";
+const Sidebar = ({chats,newChat,deleteChat,currentChatId,setCurrentChatId}) =>{
     
     return(
         <div className="w-72 bg-[#202123] flex flex-col">
@@ -10,9 +10,25 @@ const Sidebar = ({chats,newChat,currentChatId,setCurrentChatId}) =>{
             <div className="flex-1 overflow-y-auto">
               {
                 chats.map((chat)=>(
-                   <div key={chat.id} className={`p-2 cursor-pointer rounded-lg mx-2 my-1 ${currentChatId === chat.id ? "bg-[#343541]":"hover:bg-[#343541]"} `} onClick={()=>setCurrentChatId(chat.id)}>
-                    {chat.title}
-                    </div>
+                    <div
+      key={chat.id}
+      className={`flex items-center justify-between p-2 mx-2 my-1 rounded-lg cursor-pointer ${
+        currentChatId === chat.id
+          ? "bg-[#343541]"
+          : "hover:bg-[#343541]"
+      }`}
+    >
+      <div
+        className="flex-1 truncate"
+        onClick={() => setCurrentChatId(chat.id)}
+      >
+        {chat.title}
+      </div>
+
+      <ContextMenu
+        deleteChat={() => deleteChat(chat.id)}
+      />
+    </div>
                 ))
               }
             </div>
