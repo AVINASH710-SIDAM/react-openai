@@ -44,7 +44,11 @@ export default function ContentMenu({ deleteChat }) {
 
           <button className="flex w-full items-center gap-3 px-4 py-3 hover:bg-[#2A2B32]">
             <FiEdit2 />
+<<<<<<< HEAD
+            Rename title
+=======
             Edit title
+>>>>>>> 5f3a11b4f3095ef2ae7ab193f5d32648c20199de
           </button>
 
            <button className="flex w-full items-center gap-3 px-4 py-3 hover:bg-[#2A2B32]">
@@ -62,7 +66,7 @@ export default function ContentMenu({ deleteChat }) {
             className="flex w-full items-center gap-3 px-4 py-3 hover:bg-red-500/10"
           >
             <FiTrash2 color="red"/>
-            Delete
+            Delete Chat
           </button>
         </div>
       )}
