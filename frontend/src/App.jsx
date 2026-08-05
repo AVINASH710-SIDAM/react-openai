@@ -88,7 +88,7 @@ function App() {
   }
   return (
     <div className='flex h-screen bg-[#343541] text-white'>
-      <Sidebar chats={chats}  newChat={newChat} deleteChat={deleteChat} currentChatId={currentChatId} setCurrentChatId={setCurrentChatId}/>
+      <Sidebar chats={chats} setChats={setChats} newChat={newChat} deleteChat={deleteChat} currentChatId={currentChatId} setCurrentChatId={setCurrentChatId}/>
       {currentChat && (
   <Chat
     chat={currentChat}
