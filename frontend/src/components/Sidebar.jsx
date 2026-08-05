@@ -1,7 +1,27 @@
-import React from "react";
+import React, { useState } from "react";
 import ContextMenu from "./ContentMenu";
-const Sidebar = ({chats,newChat,deleteChat,currentChatId,setCurrentChatId}) =>{
+import ContentMenu from "./ContentMenu";
+const Sidebar = ({chats,setChats,newChat,deleteChat,currentChatId,setCurrentChatId}) =>{
+
+    const [editingChatId, setEditingChatId] = useState(null);
+    const [editedTitle, setEditedTitle] = useState("");
+
+    const startRename = (chat)=>{
+        setEditingChatId(chat.id)
+        setEditedTitle(chat.title)
+    }
     
+    const saveRename = (id) =>{
+        setChats((prev)=>
+            prev.map((chat)=>chat.id===id?{
+                ...chat,
+                title:editedTitle.trim()||"New Chat"
+            }:chat
+        ))
+        setEditingChatId(null)
+        setEditedTitle("")
+    }
+
     return(
         <div className="w-72 bg-[#202123] flex flex-col">
             <button className="m-4 border border-gray-600 rounded-lg p-1 hover:bg-gray-700"  onClick={newChat}>
@@ -20,12 +40,33 @@ const Sidebar = ({chats,newChat,deleteChat,currentChatId,setCurrentChatId}) =>{
     >
       <div
         className="flex-1 truncate"
-        onClick={() => setCurrentChatId(chat.id)}
-      >
-        {chat.title}
+      >{
+         editingChatId === chat.id ?(
+            <input  autoFocus value={editedTitle}
+               onClick={(e)=>e.stopPropagation()}
+               onChange={(e)=>setEditedTitle(e.target.value)}
+               onBlur={()=>saveRename(chat.id)}
+               onKeyDown={(e)=>{
+                if(e.key === "Enter"){
+                    saveRename(chat.id)
+                }
+                if(e.key === "Escape"){
+                    setEditingChatId(null)
+                    setEditedTitle("")
+                }
+               }}
+               className="w-full bg-[#40414F] rounded px-2 py-1 outline-none"
+            />
+         ):(
+            <div  className="truncate"
+        onClick={() => setCurrentChatId(chat.id)}>{chat.title}</div>
+         )
+      }
+        
       </div>
 
-      <ContextMenu
+      <ContentMenu
+       onRename = {()=>startRename(chat)}
         deleteChat={() => deleteChat(chat.id)}
       />
     </div>

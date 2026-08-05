@@ -8,9 +8,10 @@ import {
   FiTrash2,
 } from "react-icons/fi";
 
-export default function ContentMenu({ deleteChat }) {
+export default function ContentMenu({ onRename,deleteChat }) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef();
+
 
   useEffect(() => {
     const handleClick = (e) => {
@@ -42,13 +43,13 @@ export default function ContentMenu({ deleteChat }) {
         <div className="absolute right-0 top-8 w-56 rounded-xl border border-gray-700 bg-[#202123] shadow-xl z-50 overflow-hidden">
          
 
-          <button className="flex w-full items-center gap-3 px-4 py-3 hover:bg-[#2A2B32]">
+          <button onClick={(e)=>{
+            e.stopPropagation();
+            onRename();
+            setOpen(false)
+          }} className="flex w-full items-center gap-3 px-4 py-3 hover:bg-[#2A2B32]">
             <FiEdit2 />
-<<<<<<< HEAD
-            Rename title
-=======
-            Edit title
->>>>>>> 5f3a11b4f3095ef2ae7ab193f5d32648c20199de
+            Rename
           </button>
 
            <button className="flex w-full items-center gap-3 px-4 py-3 hover:bg-[#2A2B32]">
@@ -66,7 +67,7 @@ export default function ContentMenu({ deleteChat }) {
             className="flex w-full items-center gap-3 px-4 py-3 hover:bg-red-500/10"
           >
             <FiTrash2 color="red"/>
-            Delete Chat
+            Delete 
           </button>
         </div>
       )}
